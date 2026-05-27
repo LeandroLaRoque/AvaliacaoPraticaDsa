@@ -3,10 +3,7 @@ const validators = require("./validators");
 
 async function inserir(dados) {
   try {
-    validators.validaCpf(dados.clienteCpf);
-    validators.validaNomeCliente(dados.clienteNome);
-    validators.validaNomeProduto(dados.produtoNome);
-    validators.validaPrecoProduto(dados.produtoPreco);
+    validators.validaPedidoCompleto(dados);
   } catch (msg) {
     throw { id: 400, msg };
   }
@@ -24,12 +21,10 @@ async function inserir(dados) {
 async function listar(filtroSituacao) {
   let pedidos = await repository.buscarTodos();
   if (filtroSituacao) {
-    const situacaoValida = ["aberto", "pago", "finalizado"];
-    if (!situacaoValida.includes(filtroSituacao.toLowerCase())) {
-      throw {
-        id: 400,
-        msg: "Situação inválida. Use 'aberto', 'pago' ou 'finalizado'",
-      };
+    try {
+      validators.validaSituacao(filtroSituacao);
+    } catch (msg) {
+      throw { id: 400, msg };
     }
     pedidos = pedidos.filter(
       (p) => p.situacao.toLowerCase() === filtroSituacao.toLowerCase(),

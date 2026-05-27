@@ -39,6 +39,13 @@ function validaCodigo(codigo) {
     throw "Código do pedido deve ser um número";
 }
 
+function validaPedidoCompleto(dados) {
+  validaCpf(dados.clienteCpf);
+  validaNomeCliente(dados.clienteNome);
+  validaNomeProduto(dados.produtoNome);
+  validaPrecoProduto(dados.produtoPreco);
+}
+
 module.exports = {
   validaCpf,
   validaNomeCliente,
@@ -46,4 +53,5 @@ module.exports = {
   validaPrecoProduto,
   validaSituacao,
   validaCodigo,
+  validaPedidoCompleto,
 };
